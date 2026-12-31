@@ -6,7 +6,7 @@ The history of one Moscow address, Leontyevsky Lane, 15 (Леонтьевски�
 
 ## How sure we are
 
-Every resident carries a label: a memorial plaque, several sources, one directory, or a published history. Two recent residents are there because someone who knows them told us, and are labelled as such. The page lists what we could not confirm, including the claims about Khrushchev and Chernenko. Windows are assigned to people at random. No flat numbers are published: people live there now.
+Every resident carries a label: a memorial plaque, several sources, one directory, or a published history. The page lists what we could not confirm, including the claims about Khrushchev and Chernenko. Windows are assigned to people at random. No flat numbers are published: people live there now.
 
 The 3D houses are a reconstruction. The 1964 house follows its OpenStreetMap footprint and photographs; No. 15 was measured off a photograph of May 1921, and No. 15a off one of 1956. The colours of the old houses are a guess.
 
