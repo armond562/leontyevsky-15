@@ -25,7 +25,7 @@ export const SOURCES = {
 const C = 'https://commons.wikimedia.org/wiki/File:';
 const cc = (file, author, lic) => ({ page: C + encodeURIComponent(file.replace(/ /g, '_')), author, lic });
 /** pane: a window drawn at random; it says nothing about the real flat.
- *  ev: plaque | multi | dir | hist. stay: [from, to] in the 1964 house (null = dates not established). */
+ *  ev: plaque | multi | dir | hist | told. stay: [from, to] in the 1964 house (null = dates not established). */
 export const PEOPLE = [
   { id: 'scott', life: ['c. 1800', '1860/61'], old: 1857, group: 'early', ev: 'hist', src: ['wiki', 'zagon'] },
   { id: 'leskov', life: [1831, 1895], old: 1857, group: 'early', ev: 'hist', src: ['wiki', 'zagon'], img: cc('Serov Leskov.jpg', 'Valentin Serov, 1894', 'Public domain') },
@@ -52,8 +52,11 @@ export const PEOPLE = [
   { id: 'anatoly', life: [1932, 2017], stay: [1964, 1972], pane: 111, group: 'words', ev: 'dir', src: ['directory'], img: cc('RIAN archive 634702 Anatoly A. Gromyko.jpg', 'Lev Ivanov / RIA Novosti', 'CC BY-SA 3.0') },
   { id: 'satyukov', life: [1911, 1976], stay: [1963, 1976], pane: 97, group: 'words', ev: 'dir', src: ['directory'] },
   { id: 'ulyanova', life: [1922, 2011], stay: null, pane: 102, group: 'words', ev: 'multi', src: ['sasin', 'prawdom'] },
+  // Told to us directly: names and approximate years only, no published source.
+  { id: 'oneill', life: null, stay: [2009, 2013], approx: 1, pane: 137, group: 'recent', ev: 'told', src: [] },
+  { id: 'tupoleva', life: null, stay: [2009, 2013], approx: 1, pane: 132, group: 'recent', ev: 'told', src: [] },
 ];
-export const GROUPS = ['state', 'city', 'air', 'words', 'early'];
+export const GROUPS = ['state', 'city', 'air', 'words', 'recent', 'early'];
 export const YEARS = [1963, 2026];
 export const VISITORS = [[1901, 2616], [1910, 3411], [1913, 5275], [1916, 1300, 1]];
 

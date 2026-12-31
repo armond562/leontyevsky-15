@@ -15,8 +15,9 @@ await build({ entryPoints: [at('js/app.js')], bundle: true, splitting: true, for
 const css = readFileSync(at('css/fonts.css'), 'utf8') + readFileSync(at('css/site.css'), 'utf8'); writeFileSync(at('dist/site.css'), css);
 const V = createHash('sha256').update(readFileSync(at('dist/app.js'))).update(css).digest('hex').slice(0, 8);
 
-const life = (p, t) => `${p.life[0]}–${p.life[1]}`.replace(/^c\. (\d+)/, (_, y) => ({ en: `c. ${y}`, ru: `ок. ${y}`, he: `בערך ${y}` })[t.code]);
-const stay = (p, t) => p.stay ? `${p.stay[0]}–${p.stay[1]}` : p.old ? t.people[p.id][2] : t.ui.unknownStay;
+const about = (t) => ({ en: 'c. ', ru: 'ок. ', he: 'בערך ' })[t.code];
+const life = (p, t) => !p.life ? '' : `${p.life[0]}–${p.life[1]}`.replace(/^c\. (\d+)/, (_, y) => ({ en: `c. ${y}`, ru: `ок. ${y}`, he: `בערך ${y}` })[t.code]);
+const stay = (p, t) => p.stay ? `${p.approx ? about(t) : ''}${p.stay[0]}–${p.stay[1]}` : p.old ? t.people[p.id][2] : t.ui.unknownStay;
 const initials = (n) => n.split(' ').map((w) => w[0]).join('');
 const face = (p, t, root, size) => p.img ? `<img src="${root}assets/people/${p.id}.webp" alt="" width="480" height="600" loading="lazy" decoding="async">` : `<span class="mono" aria-hidden="true">${esc(initials(t.people[p.id][0]))}</span>`;
 const plate = (a, b, cls = '') => `<span class="plate ${cls}"><small>${esc(a)}</small><b>${esc(b)}</b></span>`;
@@ -71,7 +72,7 @@ ${BEATS.map((b) => beat(b, t, root)).join('\n')}
 <section id="register" class="wrap"><h2>${esc(t.register.h)}</h2><p class="sub">${esc(t.register.p)}</p>
 <div class="filters" role="group"><button type="button" data-g="all" aria-pressed="true">${esc(t.ui.all)} <i>${n}</i></button>${GROUPS.map((g) => `<button type="button" data-g="${g}" aria-pressed="false">${esc(t.groups[g])} <i>${PEOPLE.filter((p) => p.group === g).length}</i></button>`).join('')}</div>
 <ul class="cards">${[...PEOPLE.filter((p) => p.group !== 'early'), ...PEOPLE.filter((p) => p.group === 'early')].map((p) => { const x = t.people[p.id]; return `<li data-g="${p.group}"><button type="button" data-who="${p.id}" aria-label="${esc(t.ui.open.replace('{name}', x[0]))}"><span class="pic">${face(p, t, root)}</span><b>${esc(x[0])}</b><span class="role">${esc(x[1])}</span><span class="when">${esc(stay(p, t))}</span><span class="ev ev-${p.ev}">${esc(t.ev[p.ev][0])}</span></button></li>`; }).join('')}</ul>
-<dl class="evkey">${['plaque', 'multi', 'dir', 'hist'].map((k) => `<div><dt class="ev ev-${k}">${esc(t.ev[k][0])}</dt><dd>${esc(t.ev[k][1])}</dd></div>`).join('')}</dl></section>
+<dl class="evkey">${['plaque', 'multi', 'dir', 'hist', 'told'].map((k) => `<div><dt class="ev ev-${k}">${esc(t.ev[k][0])}</dt><dd>${esc(t.ev[k][1])}</dd></div>`).join('')}</dl></section>
 <section id="doubts" class="wrap"><h2>${esc(t.doubts.h)}</h2><dl class="doubts">${t.doubts.list.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></section>
 <section id="sources" class="wrap two"><div><h2>${esc(t.sources.h)}</h2><ul class="src">${Object.entries(SOURCES).map(([k, u]) => `<li><a href="${encodeURI(u)}" target="_blank" rel="noopener">${esc(t.sources.names[k])}</a></li>`).join('')}</ul></div>
 <div><h2>${esc(t.credits.h)}</h2><p>${esc(t.credits.p)}</p><ul class="src small">${PEOPLE.filter((p) => p.img).map((p) => `<li><a href="${p.img.page}" target="_blank" rel="noopener">${esc(t.people[p.id][0])}</a>: ${esc(p.img.author)}, ${esc(p.img.lic)}</li>`).join('')}</ul></div></section>

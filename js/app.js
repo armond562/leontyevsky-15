@@ -22,13 +22,13 @@ function openFile(id, push = true) {
   const p = who(id); if (!p) return; const d = $('#file'), L = order(), i = L.indexOf(p), pct = (y) => ((y - 1963) / 63 * 100).toFixed(1) + '%';
   const near = p.stay ? D.people.filter((q) => q !== p && q.stay && Math.min(q.stay[1], p.stay[1]) - Math.max(q.stay[0], p.stay[0]) > 0) : D.people.filter((q) => q !== p && q.g === 'early' && p.g === 'early');
   $('.file-in', d).innerHTML = `<div class="fh">${face(p)}<h2 id="fname">${esc(p.n)}</h2></div><div class="fb"><p class="role">${esc(p.r)}</p>
-    <dl class="meta"><div><dt>${esc(p.id === 'sytin' ? D.ui.worked : D.ui.stay)}</dt><dd>${esc(p.when)}</dd></div><div><dt>${{ en: 'Life', ru: 'Годы жизни', he: 'שנות חיים' }[D.lang]}</dt><dd>${esc(p.life)}</dd></div></dl>
+    <dl class="meta"><div><dt>${esc(p.id === 'sytin' ? D.ui.worked : D.ui.stay)}</dt><dd>${esc(p.when)}</dd></div>${p.life ? `<div><dt>${{ en: 'Life', ru: 'Годы жизни', he: 'שנות חיים' }[D.lang]}</dt><dd>${esc(p.life)}</dd></div>` : ''}</dl>
     ${p.stay ? `<div class="life" aria-hidden="true" style="--a:${pct(p.stay[0])};--b:${pct(p.stay[1])}"><i></i><span>1963</span><span>2026</span></div>` : ''}
     <p>${esc(p.t)}</p>
     <div class="evbox"><span class="ev ev-${p.ev}">${esc(D.ev[p.ev][0])}${p.plaque ? ', ' + p.plaque : ''}</span><p>${esc(D.ev[p.ev][1])}</p></div>
     ${near.length ? `<div><h3>${esc(p.stay ? D.ui.then : D.groups.early)}</h3><div class="near">${near.map((q) => `<button type="button" data-who="${q.id}">${esc(q.n)}</button>`).join('')}</div></div>` : ''}
-    <div><h3>${esc(D.ui.src)}</h3><ul class="src">${p.src.map((k) => `<li><a href="${encodeURI(D.src[k][1])}" target="_blank" rel="noopener">${esc(D.src[k][0])}</a></li>`).join('')}</ul></div>
-    <p class="note">${p.img ? `${esc(D.ui.photoBy)}: <a href="${p.img.page}" target="_blank" rel="noopener">${esc(p.img.author)}</a>, ${esc(p.img.lic)}` : esc(D.ui.noPhoto)}</p>
+    ${p.src.length ? `<div><h3>${esc(D.ui.src)}</h3><ul class="src">${p.src.map((k) => `<li><a href="${encodeURI(D.src[k][1])}" target="_blank" rel="noopener">${esc(D.src[k][0])}</a></li>`).join('')}</ul></div>` : ''}
+    ${p.ev === 'told' ? '' : `<p class="note">${p.img ? `${esc(D.ui.photoBy)}: <a href="${p.img.page}" target="_blank" rel="noopener">${esc(p.img.author)}</a>, ${esc(p.img.lic)}` : esc(D.ui.noPhoto)}</p>`}
     <div class="fnav"><button type="button" class="btn lamp" data-share-who="${p.id}">${esc(D.ui.share)}</button><button type="button" class="btn" data-who="${L[(i + L.length - 1) % L.length].id}">${esc(D.ui.prev)}</button><button type="button" class="btn" data-who="${L[(i + 1) % L.length].id}">${esc(D.ui.next)}</button></div></div>`;
   d.setAttribute('aria-labelledby', 'fname'); d.dataset.id = id; if (!d.open) d.showModal(); d.scrollTop = 0; if (push) history.replaceState(null, '', '#who-' + id);
 }
