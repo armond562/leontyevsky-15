@@ -6,7 +6,7 @@ The history of one Moscow address, Leontyevsky Lane, 15 (Леонтьевски�
 
 ## How sure we are
 
-Every resident carries a label: a memorial plaque, several sources, one directory, or a published history. The page lists what we could not confirm, including the claims about Khrushchev and Chernenko. Windows are assigned to people at random. No flat numbers are published: people live there now.
+Every resident carries a label: a memorial plaque, several sources, one directory, or a published history. Two recent residents are there because someone who knows them told us, and are labelled as such. The page lists what we could not confirm, including the claims about Khrushchev and Chernenko. Windows are assigned to people at random. No flat numbers are published: people live there now.
 
 The 3D houses are a reconstruction. The 1964 house follows its OpenStreetMap footprint and photographs; No. 15 was measured off a photograph of May 1921, and No. 15a off one of 1956. The colours of the old houses are a guess.
 
@@ -32,6 +32,7 @@ npm run og        # re-render share images
 
 - Photograph of No. 15, May 1921: author unknown, State Catalogue of the Museum Fund of Russia 32034251, via [PastVu](https://pastvu.com/p/1670719)
 - Firefighters at No. 18, September 1919: author unknown, public domain, Wikimedia Commons
+- Summer 2012 photographs: Wikimedia Commons; each one's author and licence is printed under it
 - Portraits: Wikimedia Commons, cropped and converted to monochrome; authors and licences are listed on the page under "Pictures". Portraits under CC BY-SA keep that licence here.
 - Street plan and building outlines © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright)
 - Fonts: Bona Nova, IBM Plex Sans, IBM Plex Sans Hebrew and Sofia Sans Extra Condensed, all under the SIL Open Font License

@@ -20,11 +20,12 @@ const face = (p) => (p.img ? `<img src="${D.root}assets/people/${p.id}.webp" alt
 const order = () => [...D.people.filter((p) => p.g !== 'early'), ...D.people.filter((p) => p.g === 'early')];
 function openFile(id, push = true) {
   const p = who(id); if (!p) return; const d = $('#file'), L = order(), i = L.indexOf(p), pct = (y) => ((y - 1963) / 63 * 100).toFixed(1) + '%';
-  const near = p.stay ? D.people.filter((q) => q !== p && q.stay && Math.min(q.stay[1], p.stay[1]) - Math.max(q.stay[0], p.stay[0]) > 0) : D.people.filter((q) => q !== p && q.g === 'early' && p.g === 'early');
+  const near = p.stay ? D.people.filter((q) => q !== p && q.stay && Math.min(q.stay[1], p.stay[1]) - Math.max(q.stay[0], p.stay[0]) >= (p.stay[0] === p.stay[1] || q.stay[0] === q.stay[1] ? 0 : 1)) : D.people.filter((q) => q !== p && q.g === 'early' && p.g === 'early');
   $('.file-in', d).innerHTML = `<div class="fh">${face(p)}<h2 id="fname">${esc(p.n)}</h2></div><div class="fb"><p class="role">${esc(p.r)}</p>
     <dl class="meta"><div><dt>${esc(p.id === 'sytin' ? D.ui.worked : D.ui.stay)}</dt><dd>${esc(p.when)}</dd></div>${p.life ? `<div><dt>${{ en: 'Life', ru: 'Годы жизни', he: 'שנות חיים' }[D.lang]}</dt><dd>${esc(p.life)}</dd></div>` : ''}</dl>
     ${p.stay ? `<div class="life" aria-hidden="true" style="--a:${pct(p.stay[0])};--b:${pct(p.stay[1])}"><i></i><span>1963</span><span>2026</span></div>` : ''}
     <p>${esc(p.t)}</p>
+    ${p.see ? `<p><a class="btn" href="#${p.see}">${esc(D.ui.see)}</a></p>` : ''}
     <div class="evbox"><span class="ev ev-${p.ev}">${esc(D.ev[p.ev][0])}${p.plaque ? ', ' + p.plaque : ''}</span><p>${esc(D.ev[p.ev][1])}</p></div>
     ${near.length ? `<div><h3>${esc(p.stay ? D.ui.then : D.groups.early)}</h3><div class="near">${near.map((q) => `<button type="button" data-who="${q.id}">${esc(q.n)}</button>`).join('')}</div></div>` : ''}
     ${p.src.length ? `<div><h3>${esc(D.ui.src)}</h3><ul class="src">${p.src.map((k) => `<li><a href="${encodeURI(D.src[k][1])}" target="_blank" rel="noopener">${esc(D.src[k][0])}</a></li>`).join('')}</ul></div>` : ''}
@@ -43,9 +44,16 @@ function mount() {
     else if ('share' in b.dataset) share(D.site + prefix(), document.title, D.ui.shareText);
     else if ('explore' in b.dataset) explore(true);
     else if (b.dataset.lang) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); if (b.dataset.lang !== D.lang) swap(b.href); }
-    else { const t = $(b.getAttribute('href')); if (t) { e.preventDefault(); goTo(t); } }
+    else { const t = $(b.getAttribute('href')); if (t) { e.preventDefault(); $('#file').open && $('#file').close(); goTo(t); } }
   });
   const d = $('#file'); on(d, 'click', (e) => { if (e.target === d || e.target.closest('.close')) d.close(); }); on(d, 'close', () => { if (location.hash.startsWith('#who-')) history.replaceState(null, '', location.pathname + location.search); });
+  // headings rise word by word; the register's windows light as they come into view
+  $$('h1,.beat h2').forEach((h) => { h.innerHTML = h.textContent.trim().split(/ /).map((w, i) => `<span class="w"><span style="--w:${i}">${esc(w)}</span></span>`).join(' '); });
+  const lamp = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { lamp.unobserve(x.target); setTimeout(() => x.target.classList.add('lit'), calm ? 0 : 150 + Math.random() * 900); } }), { rootMargin: '0px 0px -12% 0px' }); $$('.cards li').forEach((l) => lamp.observe(l)); ac.signal.addEventListener('abort', () => lamp.disconnect());
+  // the tear-off calendar
+  { const cal = $('.b-summer'), L = $$('.leaf', cal), T = $$('.tale', cal), K = $$('[data-day]', cal); let at = 0; const show = (i, quiet) => { i = Math.max(0, Math.min(L.length - 1, i)); at = i; L.forEach((l, k) => { l.classList.toggle('torn', k < i); l.style.transitionDelay = !quiet && k < i && k > i - 4 ? (k - i + 3) * 70 + 'ms' : ''; l.classList.toggle('cur', k === i); }); T.forEach((x, k) => { x.classList.toggle('cur', k === i); x.inert = k !== i; }); K.forEach((b, k) => { b.setAttribute('aria-pressed', k === i); b.classList.toggle('past', k < i); }); $('[data-tear]', cal).disabled = i === L.length - 1; $('[data-untear]', cal).disabled = i === 0; }; show(0, true);
+    on(cal, 'click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.matches('[data-tear],.tear')) show(at + 1); else if (b.matches('[data-untear]')) show(at - 1); else if (b.dataset.day) show(+b.dataset.day); }); on(cal, 'keydown', (e) => { const d = D.dir === 'rtl' ? -1 : 1; if (e.key === 'ArrowRight') show(at + d); else if (e.key === 'ArrowLeft') show(at - d); }); let x0 = null; on($('.pad', cal), 'pointerdown', (e) => { x0 = [e.clientX, e.clientY]; }); on($('.pad', cal), 'pointerup', (e) => { if (x0 && Math.abs(e.clientX - x0[0]) > 40) show(at + 1); x0 = null; }); }
+  on($('[data-stir]'), 'click', (e) => { const b = e.currentTarget, v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', v); tour?.stage?.stir(v); });
   // register filter
   on($('.filters'), 'click', (e) => { const b = e.target.closest('button'); if (!b) return; const f = () => { $$('.filters button').forEach((x) => x.setAttribute('aria-pressed', x === b)); $$('.cards li').forEach((l) => { l.hidden = b.dataset.g !== 'all' && l.dataset.g !== b.dataset.g; }); }; document.startViewTransition && !calm ? document.startViewTransition(f) : f(); });
   // text arrives as its stop comes into view

@@ -11,7 +11,7 @@ export function createTour({ calm, openFile, root }) {
 
   // ---------------------------------------------------------------- where each stop sits on the page
   function measure() {
-    const sy = scrollY, vh = innerHeight; keys = []; beats = $$('.beat').map((el) => { const r = el.getBoundingClientRect(); return { el, id: el.id, top: r.top + sy, h: r.height, y: el.dataset.y, shot: el.dataset.shot }; });
+    const sy = scrollY, vh = innerHeight; keys = []; beats = $$('.beat').map((el) => { const r = el.getBoundingClientRect(); return { light: el.classList.contains('light') ? 1 : 0, end: el.classList.contains('end') ? 1 : 0, wide: el.classList.contains('wide'), el, id: el.id, top: r.top + sy, h: r.height, y: el.dataset.y, shot: el.dataset.shot }; });
     for (const b of beats) { const slow = 'slow' in b.el.dataset; const card = b.el.querySelector('.card'), up = innerWidth / vh < .9; b.card = card; const c = up && card && b.id !== 'top' ? card.getBoundingClientRect().top + sy + vh * .12 : b.top + b.h / 2; b.c = c; const add = (y, shot, o = {}) => keys.push({ y, shot, beat: b, slow, ...o });
       if (b.id === 'top') add(vh / 2, b.shot); else if (b.id === 'windows') { add(b.top + vh / 2, b.shot); add(b.top + b.h - vh / 2, b.shot, { still: 1 }); }
       else { if (b.el.dataset.from) add(b.top + vh * .1, b.el.dataset.from); if (b.el.dataset.via) add(b.top - vh * .1, b.el.dataset.via); add(b.id === 'star' ? c + vh * .1 : c, b.shot); } }
@@ -21,7 +21,7 @@ export function createTour({ calm, openFile, root }) {
 
   // ---------------------------------------------------------------- the language-dependent parts
   T.mount = (d, on) => {
-    D = d; rail = $('#rail .track'); now = $('.now b'); marks = $('#marks'); thread = $('#thread'); marks.textContent = ''; wins.clear(); pins.clear(); tags = []; manual = null; playing = false; curBeat = null; year = -1;
+    D = d; rail = $('#rail .track'); now = $('.now b'); T.links = null; marks = $('#marks'); thread = $('#thread'); marks.textContent = ''; wins.clear(); pins.clear(); tags = []; manual = null; playing = false; curBeat = null; year = -1;
     for (const p of claimable()) { const b = document.createElement('button'); b.type = 'button'; b.className = 'win'; b.hidden = true; b.innerHTML = '<span></span>'; b.firstChild.textContent = p.n; b.setAttribute('aria-label', D.ui.open.replace('{name}', p.n)); b.onclick = () => openFile(p.id); marks.append(b); wins.set(p.id, b); }
     for (const [id, p] of Object.entries(D.pins)) { const b = document.createElement('button'); b.type = 'button'; b.className = 'mpin'; b.hidden = true; b.tabIndex = -1; b.setAttribute('aria-label', `${p.n}. ${p.t[0]}`); b.innerHTML = `<span class="plate"><b>${p.n}</b></span>`; b.onclick = () => pick(id); marks.append(b); pins.set(id, b); }
     $$('.tag3d').forEach((t) => { const b = document.createElement('span'); b.className = 'tag'; b.textContent = t.textContent; marks.append(b); tags.push({ b, at: t.dataset.at.split(',').map(Number), beat: t.closest('.beat').id }); });
@@ -43,8 +43,8 @@ export function createTour({ calm, openFile, root }) {
 
   // ---------------------------------------------------------------- free look
   const ERA = { 1857: { star: 0, museum: 1, mansion: 1, fenceOld: 1, fenceNow: 0, cobble: 1, modern: 0, cars: 0, solar: 0, eraH: 12 }, 1914: { star: 0, museum: 1, mansion: 1, fenceOld: 1, fenceNow: 0, cobble: 1, modern: 0, cars: 0, solar: 0, eraH: 18 }, 1964: { star: 1, museum: 0, mansion: 0, fenceOld: 0, fenceNow: 0, cobble: 0, modern: 0, cars: 1, solar: 0, eraH: 32 }, 2026: { star: 1, museum: 0, mansion: 0, fenceOld: 0, fenceNow: 1, cobble: 0, modern: 1, cars: 2, solar: 1, eraH: 60 } };
-  T.explore = (o) => { if (!st) return; if (!o) { ex = null; st.setFree(false); wake(); return; } const base = S.full({ day: 'today', dusk: 'hero', night: 'open' }[o.light]); const n = { ...base, ...ERA[o.era], snow: o.snow ? 1 : 0, fall: o.snow ? .7 : 0, leaf: o.snow ? 0 : 1, autumn: 0, plate: 0, oldLit: o.light === 'day' ? 0 : .6, home: o.light === 'day' ? 0 : .5, city: o.light === 'day' ? 0 : .4, sway: 0, front: 1 }; st.look(ERA[o.era].star ? [0, 9, 5] : [11, 6, 17]); exFrom = structuredCloneState(st.state); exT = n; exK = calm ? 1 : 0; if (!ex) st.setFree(true); ex = o; wake(); };
-  const structuredCloneState = (s) => { const o = {}; for (const k in S.BASE) { const v = s[k]; o[k] = v?.isColor ? v.clone() : Array.isArray(v) ? v.slice() : v; } return o; };
+  T.explore = (o) => { if (!st) return; if (!o) { ex = null; st.setFree(false); wake(); return; } const base = S.full({ day: 'today', dusk: 'hero', night: 'open' }[o.light]); const n = { ...base, ...ERA[o.era], snow: o.snow ? 1 : 0, fall: o.snow ? .7 : 0, leaf: o.snow ? 0 : 1, autumn: 0, plate: 0, oldLit: o.light === 'day' ? 0 : .6, home: o.light === 'day' ? 0 : .5, city: o.light === 'day' ? 0 : .4, sway: 0, front: 1, ap: .35, mist: .15, nums: S.signFor(+o.era, o.light) }; st.look(ERA[o.era].star ? [0, 9, 5] : [11, 6, 17]); exFrom = structuredCloneState(st.state); exT = n; exK = calm ? 1 : 0; if (!ex) st.setFree(true); ex = o; wake(); };
+  const structuredCloneState = (s) => { const o = {}; for (const k in S.BASE) { const v = s[k]; o[k] = v?.isColor ? v.clone() : Array.isArray(v) ? v.slice() : v; } o.nums = (s.nums || []).slice(); return o; };
 
   // ---------------------------------------------------------------- every frame
   function wake() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }
@@ -56,11 +56,25 @@ export function createTour({ calm, openFile, root }) {
     const ya = a.beat.y === '15' ? null : +a.beat.y, yb = b.beat.y === '15' ? null : +b.beat.y; let yr = ya === null ? (k > .5 ? yb : 15) : Math.round(ya + (yb - ya) * k);
     if (beat.id === 'windows') { const f = clamp((scrollY - beat.top) / (beat.h - innerHeight)); if (playing) { manual += dt * 5.5; if (manual >= 2026) { manual = 2026; stop(); } } else if (manual !== null && Math.abs(scrollY - (T.manY ?? scrollY)) > 60) manual = null; if (manual === null || T.manY === undefined) T.manY = scrollY; setYear(manual ?? 1963 + smooth(.04, .96, f) * 63); yr = year; } else T.manY = undefined;
     if (now.textContent !== String(yr)) now.textContent = yr; railAt(y);
+    tones(a, b, k);
     if (!st) { const want = k < .5 ? a.shot : b.shot; if (want !== stillNow && T.fail) { stillNow = want; $('#still').style.backgroundImage = `url(${D.root}assets/stills/${SHOT_NAMES.includes(want) ? want : 'hero'}.webp)`; } return; }
     if (covered || document.hidden) return; // nothing to see: let the GPU rest
-    let s; if (ex) { exK = Math.min(1, exK + dt / 1.8); const q = smooth(0, 1, exK); s = S.blend(exFrom, exT, q); } else { s = a === b ? { ...S.full(a.shot) } : S.blend(S.cache(a.shot), S.cache(b.shot), k); if (calm) { s.fall = 0; s.sway = 0; } }
+    let s; if (ex) { exK = Math.min(1, exK + dt / 1.8); const q = smooth(0, 1, exK); s = S.blend(exFrom, exT, q); } else { const A = S.cache(a.shot, a.beat.end), B = S.cache(b.shot, b.beat.end); s = a === b ? S.blend(A, A, 0) : S.blend(A, B, k); opening(s, dt); if (calm) { s.fall = 0; s.sway = 0; } }
     plateK += ((plateOn ? 1 : 0) - plateK) * Math.min(1, dt * 5); if (!ex && plateK > .002) { s.plate = Math.max(s.plate, plateK); s.old = Math.max(s.old, .75 * plateK); }
     if (!ex && beat.id === 'windows') s.home = Math.max(s.home, smooth(2008, 2016, year) * .42); claims(beat, a, b, k); st.apply(s); st.frame(dt, calm && !ex); st.pace(dt); if (!ex) follow(beat, a, b, k); raf = requestAnimationFrame(loop);
+  }
+  // The opening: the camera drifts in, lamps come on floor by floor, the sign stutters awake.
+  let introT = 9, hum = 0; function opening(s, dt) {
+    if (introT < 5) { introT += dt; const e = 1 - Math.pow(1 - clamp(introT / 4.2), 3); s.home *= smooth(.5, 3.4, introT); const f = 1 + (1 - e) * .34; s.pos = [s.tgt[0] + (s.pos[0] - s.tgt[0]) * f, s.pos[1] + (1 - e) * 3.5, s.tgt[2] + (s.pos[2] - s.tgt[2]) * f]; for (const n of s.nums) if (n.glow) n.glow *= introT < 1.5 ? 0 : introT < 2.6 ? (Math.sin(introT * 61) * Math.sin(introT * 23) > .15 ? .8 : .05) : 1; }
+    else if (!calm) { hum += dt; const c = hum % 9; if (c < .32) for (const n of s.nums) if (n.glow) n.glow *= Math.sin(c * 90) > 0 ? .35 : 1; }
+  }
+  // Veils behind the words take their colour from the air of the scene.
+  const NIGHT = [9, 14, 28], air = (n) => { if (!S) return [226, 228, 226]; const c = S.cache(n).skyHor, g = (v) => Math.round(255 * Math.pow(clamp(v), 1 / 2.2)); return [g(c.r), g(c.g), g(c.b)].map((v) => Math.round(v * .55 + 244 * .45)); };
+  // Two fixed layers take turns, so that scrolling only ever changes their opacity.
+  let airOf = [null, null], airs, dom = null; function tones(a, b, k) {
+    airs ||= $$('.air'); const put = (key) => { const i = keys.indexOf(key) % 2, id = key.shot + key.beat.id; if (airOf[i] !== id) { airOf[i] = id; airs[i].style.setProperty('--air', (key.beat.light ? air(key.shot) : NIGHT).join()); airs[i].classList.toggle('end', !!key.beat.end); airs[i].classList.toggle('wide', !!key.beat.wide); } return i; };
+    const ia = put(a); if (a !== b) { const ib = put(b); airs[ib].style.opacity = k.toFixed(3); airs[ia].style.opacity = (1 - k).toFixed(3); } else { airs[ia].style.opacity = 1; airs[1 - ia].style.opacity = 0; }
+    const m = k > .5 ? b : a; if (dom !== m.shot + m.beat.id + !!S) { dom = m.shot + m.beat.id + !!S; root.style.setProperty('--air', (m.beat.light ? air(m.shot) : NIGHT).join()); root.classList.toggle('day', !!m.beat.light); root.classList.toggle('endside', !!m.beat.end); }
   }
   const claimMap = new Map(); let claimKey = '';
   function claims(beat, a, b, k) {
@@ -79,14 +93,14 @@ export function createTour({ calm, openFile, root }) {
     for (const t of tags) { const q = here === t.beat && settled ? st.project(t.at) : null; const show = !!q && q.y > 118; if (show) { t.b.style.transform = `translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px)`; } t.b.classList.toggle('on', show); }
     const on = ends.length > 1 && ends.every(Boolean); thread.classList.toggle('on', on); if (on) { let d = ''; for (let i = 1; i < ends.length; i++) { const p = ends[i - 1], q = ends[i]; d += `M${p.x.toFixed(1)} ${p.y.toFixed(1)}Q${((p.x + q.x) / 2).toFixed(1)} ${(Math.max(p.y, q.y) + Math.hypot(p.x - q.x, p.y - q.y) * .22).toFixed(1)} ${q.x.toFixed(1)} ${q.y.toFixed(1)}`; } for (const x of thread.children) x.setAttribute('d', d); }
   }
-  function railAt(y) { const L = D.rail; const stops = L.map(([id]) => { const b = beats.find((q) => q.id === id); return id === 'windows' ? b.top + innerHeight / 2 : b.c; }); const first = innerHeight / 2; let t = 0; if (y < stops[0]) t = 0; else { let i = 0; while (i < stops.length - 1 && stops[i + 1] <= y) i++; t = i >= stops.length - 1 ? 1 : (i + clamp((y - stops[i]) / (stops[i + 1] - stops[i]))) / (stops.length - 1); } void first; rail.style.setProperty('--t', t.toFixed(4)); $$('#rail a').forEach((a, i) => { a.classList.toggle('done', y >= stops[i] - 4); a.classList.toggle('near', Math.abs(i / (stops.length - 1) - t) < .058); }); }
+  function railAt(y) { const L = D.rail; const stops = L.map(([id]) => { const b = beats.find((q) => q.id === id); return id === 'windows' ? b.top + innerHeight / 2 : b.c; }); const first = innerHeight / 2; let t = 0; if (y < stops[0]) t = 0; else { let i = 0; while (i < stops.length - 1 && stops[i + 1] <= y) i++; t = i >= stops.length - 1 ? 1 : (i + clamp((y - stops[i]) / (stops[i + 1] - stops[i]))) / (stops.length - 1); } void first; rail.style.setProperty('--t', t.toFixed(4)); (T.links ||= $$('#rail a')).forEach((a, i) => { a.classList.toggle('done', y >= stops[i] - 4); a.classList.toggle('near', Math.abs(i / (stops.length - 1) - t) < .058); }); }
 
   // ---------------------------------------------------------------- bring in the 3D
   (async () => {
     const q = new URLSearchParams(location.search); try { if (q.has('flat')) throw new Error('flat view asked for'); const g = document.createElement('canvas').getContext('webgl2'); if (!g) throw new Error('no WebGL 2'); g.getExtension('WEBGL_lose_context')?.loseContext();
       const [{ createStage }, shots] = await Promise.all([import('./gl/stage.js'), import('./gl/shots.js')]); while (!D) await new Promise((r) => setTimeout(r, 10));
-      const c = new Map(); S = { ...shots, cache: (n) => { if (!c.has(n)) c.set(n, shots.full(n)); return c.get(n); } }; const s = await createStage($('#gl'), D.root, { orbitEl: $('#scene'), low: q.has('low') || undefined }); s.setDir(D.dir === 'rtl' ? -1 : 1);
-      s.apply({ ...S.full('hero') }); await s.warm(); measure(); const [a, b, k] = locate(scrollY + innerHeight / 2); const first = a === b ? { ...S.full(a.shot) } : S.blend(S.cache(a.shot), S.cache(b.shot), k); s.apply(first); s.frame(.016, true); s.frame(.016, true); st = s; T.ready = true; T.stage = s; root.classList.add('live'); wake(); $('#gl').addEventListener('webglcontextlost', (e) => { e.preventDefault(); st = null; T.ready = false; T.fail = true; root.classList.remove('live'); root.classList.add('flat'); wake(); });
+      const c = new Map(); S = { ...shots, cache: (n, end = 0) => { const q = n + end; if (!c.has(q)) { const f = shots.full(n); if (end) f.sx = -f.sx; c.set(q, f); } return c.get(q); } }; const s = await createStage($('#gl'), D.root, { orbitEl: $('#scene'), low: q.has('low') || undefined }); s.setDir(D.dir === 'rtl' ? -1 : 1);
+      s.apply({ ...S.full('hero') }); await s.warm(); measure(); const [a, b, k] = locate(scrollY + innerHeight / 2); const first = S.blend(S.cache(a.shot, a.beat.end), S.cache(b.shot, b.beat.end), k); introT = scrollY < 40 && !calm && !location.hash ? 0 : 9; if (introT < 1) opening(first, 0); s.apply(first); s.frame(.016, true); s.frame(.016, true); st = s; airOf = [null, null]; T.ready = true; T.stage = s; root.classList.add('live'); wake(); $('#gl').addEventListener('webglcontextlost', (e) => { e.preventDefault(); st = null; T.ready = false; T.fail = true; root.classList.remove('live'); root.classList.add('flat'); wake(); });
     } catch (e) { console.info('Still pictures instead of 3D:', e.message); T.fail = true; root.classList.add('flat'); wake(); }
   })();
   return T;

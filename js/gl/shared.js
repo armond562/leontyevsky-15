@@ -38,6 +38,7 @@ export const U = {
   uAutumn: { value: 0 },
   uStar: { value: 1 },          // trees planted with the 1964 house
   uFall: { value: 1 },
+  uClear: { value: 0 },         // free look: foliage near the visitor thins out
 };
 
 const NOISE = /* glsl */`
@@ -95,7 +96,7 @@ export function patch(mat, opts = {}) {
     s.vertexShader = s.vertexShader
       .replace('#include <common>', `#include <common>
         ${NOISE}
-        uniform float uTime,uSnow,uLeaf,uEraH,uModern,uStar,uFront;
+        uniform float uTime,uSnow,uLeaf,uEraH,uModern,uStar,uFront,uClear;
         varying vec3 vWP; varying vec3 vWN;
         ${opts.asm ? ASM : ''} ${opts.parsV || ''}`)
       .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
@@ -136,7 +137,7 @@ export function patchDepth(opts) {
     Object.assign(s.uniforms, U, opts.asm ? { uB: opts.asm.uB, uMode: opts.asm.uMode } : {}, opts.uniforms || {});
     s.vertexShader = s.vertexShader
       .replace('#include <common>', `#include <common>
-        ${NOISE} uniform float uTime,uSnow,uLeaf,uEraH,uModern,uStar,uFront;
+        ${NOISE} uniform float uTime,uSnow,uLeaf,uEraH,uModern,uStar,uFront,uClear;
         ${opts.asm ? ASM : ''} ${opts.parsV || ''}`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>
         ${opts.asm ? 'asmSetup(); transformed=asmPos(transformed);' : ''} ${opts.vert || ''}`);

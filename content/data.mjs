@@ -53,42 +53,62 @@ export const PEOPLE = [
   { id: 'satyukov', life: [1911, 1976], stay: [1963, 1976], pane: 97, group: 'words', ev: 'dir', src: ['directory'] },
   { id: 'ulyanova', life: [1922, 2011], stay: null, pane: 102, group: 'words', ev: 'multi', src: ['sasin', 'prawdom'] },
   // Told to us directly: names and approximate years only, no published source.
-  { id: 'oneill', life: null, stay: [2009, 2013], approx: 1, pane: 137, group: 'recent', ev: 'told', src: [] },
-  { id: 'tupoleva', life: null, stay: [2009, 2013], approx: 1, pane: 132, group: 'recent', ev: 'told', src: [] },
+  { id: 'oneill', life: null, stay: [2012, 2012], own: 1, see: 'summer', pane: 137, group: 'recent', ev: 'told', src: [] },
+  { id: 'tupoleva', life: null, stay: [2009, 2013], approx: 1, see: 'summer', pane: 132, group: 'recent', ev: 'told', src: [] },
 ];
 export const GROUPS = ['state', 'city', 'air', 'words', 'recent', 'early'];
 export const YEARS = [1963, 2026];
 export const VISITORS = [[1901, 2616], [1910, 3411], [1913, 5275], [1916, 1300, 1]];
 
-/** Tour stops in order. shot: camera and weather (js/gl/shots.js); t: how the scene travels to this stop. */
+/** Tour stops in order. light: day scene, dark text. end: words on the far side.
+ *   shot: camera and weather (js/gl/shots.js); t: how the scene travels to this stop. */
 export const BEATS = [
   { id: 'top', shot: 'hero', y: '15' },
   { id: 'lane', shot: 'lane', y: '1725' },
-  { id: 'scott', shot: 'scott', y: '1857', labels: [['a', [21.9, 11.8, 12.5]]] },
-  { id: 'leskov', shot: 'scott2', y: '1859' },
-  { id: 'theatre', shot: 'theatre', y: '1863' },
-  { id: 'museum', shot: 'museum', y: '1914' },
+  { id: 'scott', shot: 'scott', y: '1857', light: 1, labels: [['a', [21.9, 11.8, 12.5]]] },
+  { id: 'leskov', shot: 'scott2', y: '1859', light: 1 },
+  { id: 'theatre', shot: 'theatre', y: '1863', end: 1 },
+  { id: 'museum', shot: 'museum', y: '1914', light: 1 },
   { id: 'bomb', shot: 'night', y: '1919' },
-  { id: 'photo', shot: 'plate', y: '1921', from: 'plateFar' },
-  { id: 'photo2', shot: 'plateOff', y: '1921', slow: 1 },
-  { id: 'telegram', shot: 'night2', y: '1941' },
-  { id: 'before', shot: 'build0', y: '1963' },
-  { id: 'cleared', shot: 'build1', y: '1963', slow: 1 },
-  { id: 'star', shot: 'build3', y: '1964', via: 'build2', slow: 1 },
+  { id: 'photo', shot: 'plate', y: '1921', light: 1, from: 'plateFar' },
+  { id: 'photo2', shot: 'plateOff', y: '1921', light: 1, slow: 1 },
+  { id: 'telegram', shot: 'night2', y: '1941', end: 1 },
+  { id: 'before', shot: 'build0', y: '1963', light: 1, end: 1 },
+  { id: 'cleared', shot: 'build1', y: '1963', light: 1, slow: 1 },
+  { id: 'star', shot: 'build3', y: '1964', light: 1, via: 'build2', slow: 1 },
   { id: 'windows', shot: 'windows', y: '1964' },
   { id: 'stalingrad', shot: 'stairs', y: '1964', pair: ['yeryomenko', 'ibarruri'] },
-  { id: 'plenum', shot: 'stairs', y: '1967', pair: ['yegorychev', 'grishin'] },
+  { id: 'plenum', shot: 'stairs', y: '1967', end: 1, pair: ['yegorychev', 'grishin'] },
   { id: 'redrawn', shot: 'stairs', y: '1968', pair: ['promyslov', 'posokhin'] },
-  { id: 'aircraft', shot: 'stairs', y: '1968', pair: ['tupolev', 'mikoyan', 'alexei'] },
-  { id: 'roof', shot: 'today2', y: '2007', labels: [['a', [3.5, 25.6, -8.5]]] },
+  { id: 'aircraft', shot: 'stairs', y: '1968', end: 1, pair: ['tupolev', 'mikoyan', 'alexei'] },
+  { id: 'roof', shot: 'today2', y: '2007', light: 1, labels: [['a', [3.5, 25.6, -8.5]]] },
   { id: 'last', shot: 'last', y: '2008' },
-  { id: 'today', shot: 'today', y: '2026' },
+  { id: 'summer', shot: 'summer', y: '2012', light: 1, wide: 1 },
+  { id: 'khacha', shot: 'table', y: '2012' },
+  { id: 'today', shot: 'today', y: '2026', light: 1, end: 1 },
   { id: 'around', shot: 'around', y: '2026' },
 ];
 /** Stops on the timeline rail. */
-export const RAIL = [['lane', '1725'], ['scott', '1857'], ['theatre', '1863'], ['museum', '1914'], ['bomb', '1919'], ['photo', '1921'], ['telegram', '1941'], ['star', '1964'], ['plenum', '1967'], ['roof', '2007'], ['last', '2008'], ['today', '2026']];
+export const RAIL = [['lane', '1725'], ['scott', '1857'], ['theatre', '1863'], ['museum', '1914'], ['bomb', '1919'], ['photo', '1921'], ['telegram', '1941'], ['star', '1964'], ['plenum', '1967'], ['roof', '2007'], ['last', '2008'], ['summer', '2012'], ['today', '2026']];
 export const PINS = [
   { id: 'p6', n: '6', at: [-66, 9, 126] }, { id: 'p10', n: '10', at: [-2, 9, 84] }, { id: 'p12', n: '12', at: [15, 9, 48] }, { id: 'p13', n: '13', at: [-40, 19, 58] },
   { id: 'p14', n: '14', at: [44, 19, 40] }, { id: 'p15', n: '15', at: [0, 27, 0], home: 1 }, { id: 'p16', n: '16', at: [97, 12, -30] }, { id: 'p18', n: '18', at: [138, 18, -70] }, { id: 'p19', n: '19', at: [64, 15, -88] }, { id: 'p21', n: '21', at: [128, 17, -127] },
 ];
+/** The tear-off calendar: a day, its photograph (assets/2012) and where the facts come from. */
+const cc12 = (file, author, lic, tall) => ({ page: C + encodeURIComponent(file.replace(/ /g, '_')), author, lic, tall });
+export const DAYS = [
+  { d: '2012-06-12', red: 1, img: 'march', by: cc12('Moscow rally 12 June 2012, Trubnaya Square (01).jpg', 'Okorok', 'CC BY-SA 3.0'), src: 'https://www.hrw.org/news/2012/06/13/russia-march-millions' },
+  { d: '2012-06-17', img: 'prudy', by: cc12("Griboedov's monument in June 2012.jpg", 'Anna Klimenko', 'CC BY 4.0'), src: 'https://ria.ru/20121217/915114166.html' },
+  { d: '2012-07-01', map: 1, src: 'https://ria.ru/20121217/915114166.html' },
+  { d: '2012-07-08', img: 'msu', by: cc12('AVIA A31 flatbed truck Moscow MSU.jpg', 'Artem Svetlov', 'CC BY 2.0'), src: 'https://www.themoscowtimes.com/2012/07/09/muscovites-donate-20-tons-of-flood-aid-including-vodka-a16151' },
+  { d: '2012-07-21', img: 'kolom', by: cc12('Kolomenskoe2012TAE Horseman2.jpg', 'Лапоть', 'CC0'), src: 'https://rg.ru/2012/07/20/afisha.html' },
+  { d: '2012-07-25', img: 'mercury', by: cc12('Mercury City Tower 25th July 2012.jpg', 'BpbAlonka', 'CC BY-SA 3.0', 1), src: 'https://en.wikipedia.org/wiki/Mercury_City_Tower' },
+  { d: '2012-07-29', img: 'ukraina', by: cc12('Hotel Ucrania ..JPG', 'Grebol9', 'CC0', 1) },
+  { d: '2012-08-07', src: 'https://www.themoscowtimes.com/2012/08/09/in8200the-spotlight-16912-a16912' },
+  { d: '2012-08-12', img: 'boulevard', by: cc12('ChistoprudniBoulevard 1.jpg', 'Anton Zelenov', 'CC BY-SA 3.0') },
+  { d: '2012-08-17', src: 'https://www.thedailybeast.com/articles/2012/08/17/protests-couldn-t-save-pussy-riot-from-two-year-prison-sentence.html' },
+  { d: '2012-08-30', img: 'novo', by: cc12('Opening of Novokosino (2012-08-30) 01.jpg', 'Alexei Druzhinin / RIA Novosti', 'CC BY 4.0'), src: 'https://www.timeout.ru/msk/feature/495345' },
+  { d: '2012-08-31', img: 'end', by: cc12('Moscow State University (my pic).JPG', 'Josbel', 'CC BY-SA 3.0', 1) },
+];
+export const KHACHA = { expat: 'https://www.expat.ru/restaurantreviews.php?cid=1477', afisha: 'https://www.afisha.ru/msk/restaurant/khacha-29343/', mt: 'https://www.themoscowtimes.com/2015/04/20/georgian-meets-hipster-at-khachapuri-a45916', sort: 'https://travelsort.com/cafe-khachapuri-moscow-review/', house: 'https://ru.wikipedia.org/wiki/Дом_Нирнзее' };
 export const pct = (p) => ((p[0] - YEARS[0]) / (YEARS[1] - YEARS[0]) * 100).toFixed(2);
