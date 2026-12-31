@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://armond562.github.io/leontyevsky-15/sitemap.xml

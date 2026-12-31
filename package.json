@@ -1,0 +1,18 @@
+{
+  "name": "leontyevsky-15",
+  "private": true,
+  "type": "module",
+  "description": "Leontyevsky 15, Moscow: an interactive history of one address in English, Russian and Hebrew. The published site is static; Node is only needed to rebuild it.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "stills": "node tools/render.mjs stills",
+    "og": "node tools/render.mjs og",
+    "icons": "node tools/render.mjs icons",
+    "serve": "node tools/serve.mjs",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10",
+    "three": "0.180.0"
+  }
+}
